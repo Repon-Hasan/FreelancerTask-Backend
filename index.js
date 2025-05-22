@@ -19,7 +19,7 @@ const client = new MongoClient(uri, {
 
 async function run() {
   try {
-    // Connect the client to the server	(optional starting in v4.7)
+    
     await client.connect();
 
 const userTask = client.db('userTask').collection('Task')
@@ -32,8 +32,8 @@ const userTask = client.db('userTask').collection('Task')
       title, deadline: new Date(deadline)
 , ...rest 
     }
-    console.log(newTas1)
-    console.log(newTask);
+   // console.log(newTas1)
+ //   console.log(newTask);
 
     const result= await userTask.insertOne(newTask);
     res.send(result);
@@ -141,7 +141,7 @@ app.patch('/tasks/:id/bid', async (req, res) => {
 
 
     await client.db("admin").command({ ping: 1 });
-    console.log("Pinged your deployment. You successfully yes pass connected to MongoDB!");
+   // console.log("Pinged your deployment. You successfully yes pass connected to MongoDB!");
   } finally {
     // Ensures that the client will close when you finish/error
     //await client.close();
@@ -160,7 +160,7 @@ app.use(express.json())
 
 app.get('/',(req,res)=>{
     res.send("Hello backend");
-    console.log("hi")
+   // console.log("hi")
 })
 
 
